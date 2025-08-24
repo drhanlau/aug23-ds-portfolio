@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lau Cher Han — Data Science & AI Portfolio</title>
+  <meta name="description" content="Portfolio of Lau Cher Han — Data Scientist & AI Engineer. Projects, skills, publications, and contact." />
+  <meta name="author" content="Lau Cher Han" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Lau Cher Han — Data Science & AI Portfolio" />
+  <meta property="og:description" content="Projects, skills, and experience in data science, ML, and AI automation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dummyimage.com/1200x630/111827/e5e7eb&text=Lau+Cher+Han+Portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root{
+      --bg: #0b1220; /* dark navy */
+      --surface: #0f172a; /* slate-900 */
+      --muted: #94a3b8; /* slate-400 */
+      --text: #e5e7eb; /* gray-200 */
+      --brand: #60a5fa; /* blue-400 */
+      --accent: #34d399; /* emerald-400 */
+      --ring: rgba(96,165,250,.35);
+      --card: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+    }
+    @media(prefers-color-scheme:light){
+      :root{
+        --bg:#f8fafc; --surface:#ffffff; --muted:#475569; --text:#0f172a; --brand:#2563eb; --accent:#059669; --ring:rgba(37,99,235,.25);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text); background:radial-gradient(1200px 800px at 80% -10%, rgba(56,189,248,.15), transparent), radial-gradient(1200px 800px at 10% -10%, rgba(96,165,250,.18), transparent), var(--bg);
+      letter-spacing:.1px;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:24px}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(6px); background:linear-gradient(to bottom, rgba(15,23,42,.9), rgba(15,23,42,.65)); border-bottom:1px solid rgba(148,163,184,.15)}
+    @media(prefers-color-scheme:light){header{background:linear-gradient(to bottom, rgba(255,255,255,.95), rgba(255,255,255,.75));}}
+    .nav{display:flex; align-items:center; gap:16px}
+    .nav .brand{display:flex; align-items:center; gap:12px; font-weight:700}
+    .nav .brand .avatar{width:40px; height:40px; border-radius:12px; background:conic-gradient(from 180deg at 50% 50%, #60a5fa, #34d399, #a78bfa, #60a5fa); box-shadow:0 0 0 3px rgba(255,255,255,.08) inset}
+    .nav .links{margin-left:auto; display:flex; gap:14px; flex-wrap:wrap}
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:rgba(148,163,184,.12); border:1px solid rgba(148,163,184,.18)}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center; padding:36px 0}
+    .t-xxl{font-size:44px; line-height:1.15; font-weight:800; letter-spacing:.2px; margin:0 0 8px}
+    .t-lg{font-size:18px; color:var(--muted); margin:0 0 18px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; font-weight:700; border:1px solid rgba(148,163,184,.25); background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03)); box-shadow:0 1px 0 rgba(255,255,255,.15) inset; cursor:pointer}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{border-color:transparent; background:linear-gradient(180deg, var(--brand), #3b82f6); color:white}
+    .btn.ghost{background:transparent}
+
+    /* Sections */
+    section{padding:28px 0}
+    h2{margin:0 0 14px; font-size:22px; letter-spacing:.2px}
+    .sub{color:var(--muted); margin-top:-6px; font-size:14px}
+
+    /* Grids */
+    .grid{display:grid; gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.grid.cols-3{grid-template-columns:1fr 1fr}} 
+    @media(max-width:640px){.grid.cols-2,.grid.cols-3{grid-template-columns:1fr}}
+
+    /* Cards */
+    .card{position:relative; border-radius:16px; background:var(--card); border:1px solid rgba(148,163,184,.2); padding:16px; overflow:hidden}
+    .card:hover{border-color:rgba(96,165,250,.45); box-shadow:0 0 0 4px var(--ring)}
+    .badge{font-size:12px; padding:4px 8px; border-radius:999px; background:rgba(52,211,153,.15); border:1px solid rgba(52,211,153,.4); color:#a7f3d0; display:inline-block}
+    @media(prefers-color-scheme:light){.badge{color:#065f46; background:#d1fae5; border-color:#34d399}}
+    .muted{color:var(--muted)}
+
+    /* Lists */
+    ul{margin:0; padding-left:18px}
+    li{margin:6px 0}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(148,163,184,.2); margin-top:20px; padding:22px 0; color:var(--muted); font-size:14px}
+
+    /* Print */
+    @media print{ header, .filterbar, .actions, .nav .links { display:none !important } body{background:white} .card:hover{box-shadow:none} }
+  </style>
+
+  <!-- JSON-LD schema for rich results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Lau Cher Han",
+    "email": "mailto:laucherhan@gmail.com",
+    "jobTitle": "Data Scientist",
+    "url": "https://<your-github-username>.github.io/",
+    "knowsAbout": ["Machine Learning", "Data Engineering", "Agentic AI", "n8n Automation", "Python", "SQL", "Visualization"],
+    "sameAs": [
+      "https://github.com/<your-github-username>",
+      "https://www.linkedin.com/in/<your-linkedin>"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <div class="avatar" aria-hidden="true"></div>
+        <span>Lau Cher Han</span>
+      </a>
+      <nav class="links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="chip">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <h1 class="t-xxl">Data Scientist & AI Engineer</h1>
+        <p class="t-lg">I help companies turn messy data into automated, data‑driven decisions — building practical ML pipelines, agentic AI workflows, and dashboards that teams actually use.</p>
+        <div class="actions" style="display:flex; gap:12px; flex-wrap:wrap">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="mailto:laucherhan@gmail.com">Email: laucherhan@gmail.com</a>
+          <a class="btn ghost" id="downloadResume" href="#">Download Résumé (PDF)</a>
+        </div>
+        <p class="sub">Based in Malaysia/Singapore • Open to Data Scientist/ML Engineer roles • Immediate/Contract OK</p>
+      </div>
+      <div class="card">
+        <h2 style="margin:0 0 8px">Highlights</h2>
+        <ul>
+          <li>Built end‑to‑end ML pipeline: data ingest → feature store → model serving → monitoring.</li>
+          <li>Designed agentic AI automations (n8n) that reduced reporting time by 80%.</li>
+          <li>Led analytics workshops for 1,000+ professionals; strong stakeholder comms.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <div class="filterbar" style="display:flex; gap:8px; align-items:center; margin:6px 0 14px">
+        <span class="muted">Filter:</span>
+        <button class="btn ghost chip" data-filter="all">All</button>
+        <button class="btn ghost chip" data-filter="ml">ML</button>
+        <button class="btn ghost chip" data-filter="nlp">NLP</button>
+        <button class="btn ghost chip" data-filter="cv">CV</button>
+        <button class="btn ghost chip" data-filter="automation">Automation</button>
+      </div>
+      <div class="grid cols-3" id="projectGrid">
+        <!-- Project card template examples -->
+        <article class="card project" data-tags="ml automation" tabindex="0">
+          <div class="badge">Production ML</div>
+          <h3 style="margin:10px 0 6px">Receipts → Insights: Document AI Pipeline</h3>
+          <p class="muted">OCR + layout parsing to extract key fields from receipts, training a lightweight classifier to auto‑categorize expense types; integrated with n8n for approval workflow and dashboarding.</p>
+          <ul>
+            <li><strong>Stack:</strong> Python, FastAPI, Tesseract/TrOCR, XGBoost, Postgres, Docker</li>
+            <li><strong>Impact:</strong> 90% reduction in manual data entry; accuracy ↑ to 96% F1</li>
+          </ul>
+          <p><a href="#" class="btn">Case Study</a> <a href="#" class="btn ghost">Code</a></p>
+        </article>
+
+        <article class="card project" data-tags="nlp ml">
+          <div class="badge">NLP</div>
+          <h3 style="margin:10px 0 6px">Customer Churn Prediction + Explainability</h3>
+          <p class="muted">Built churn model with SHAP to surface top drivers; added retention playbooks via automated emails and CRM tasks.</p>
+          <ul>
+            <li><strong>Stack:</strong> Python, scikit‑learn, SHAP, Airflow, BigQuery</li>
+            <li><strong>Impact:</strong> Retention ↑ 12% within 2 months</li>
+          </ul>
+          <p><a href="#" class="btn">Notebook</a> <a href="#" class="btn ghost">Report</a></p>
+        </article>
+
+        <article class="card project" data-tags="cv ml">
+          <div class="badge">Computer Vision</div>
+          <h3 style="margin:10px 0 6px">Defect Detection for Manufacturing</h3>
+          <p class="muted">Fine‑tuned vision models to detect surface defects and deployed an on‑edge inference app.</p>
+          <ul>
+            <li><strong>Stack:</strong> PyTorch, ONNX, OpenCV, NVIDIA Jetson</li>
+            <li><strong>Impact:</strong> False negatives ↓ 40%; inspection cycle time ↓ 55%</li>
+          </ul>
+          <p><a href="#" class="btn">Demo</a> <a href="#" class="btn ghost">Paper</a></p>
+        </article>
+
+        <article class="card project" data-tags="automation ml">
+          <div class="badge">Agentic Automation</div>
+          <h3 style="margin:10px 0 6px">Agentic AI for Finance Ops</h3>
+          <p class="muted">Multi‑step agents to reconcile transactions, generate variance analysis, and push Slack alerts with context links.</p>
+          <ul>
+            <li><strong>Stack:</strong> Python, LangChain, n8n, SQL, Metabase</li>
+            <li><strong>Impact:</strong> Monthly close from 7 days → 2 days</li>
+          </ul>
+          <p><a href="#" class="btn">Workflow</a> <a href="#" class="btn ghost">Overview</a></p>
+        </article>
+
+        <article class="card project" data-tags="nlp">
+          <div class="badge">NLP</div>
+          <h3 style="margin:10px 0 6px">Topic Modeling for Support Tickets</h3>
+          <p class="muted">LDA / BERTopic to cluster issues and drive product roadmap prioritization.</p>
+          <ul>
+            <li><strong>Stack:</strong> Python, BERTopic, spaCy, Dash</li>
+            <li><strong>Impact:</strong> First‑contact resolution ↑ 18%</li>
+          </ul>
+          <p><a href="#" class="btn">Notebook</a></p>
+        </article>
+
+        <article class="card project" data-tags="cv automation">
+          <div class="badge">Vision + RPA</div>
+          <h3 style="margin:10px 0 6px">Invoice QA Bot</h3>
+          <p class="muted">Detects mismatches between invoices and POs, raises Jira tickets with annotated evidence.</p>
+          <ul>
+            <li><strong>Stack:</strong> OpenCV, PaddleOCR, Node.js, n8n</li>
+            <li><strong>Impact:</strong> Prevented ~RM120k/year in leakage</li>
+          </ul>
+          <p><a href="#" class="btn">Case Study</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Languages & ML</h3>
+          <ul>
+            <li>Python (pandas, numpy, scikit‑learn, PyTorch)</li>
+            <li>SQL (Postgres, BigQuery)</li>
+            <li>Experimentation (A/B, uplift, causal)</li>
+            <li>Feature engineering, MLOps, model monitoring</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Data & Platforms</h3>
+          <ul>
+            <li>Airflow, dbt, Docker</li>
+            <li>ETL/ELT, Data Warehousing</li>
+            <li>Dashboards: Metabase, Power BI</li>
+            <li>Cloud: GCP/AWS fundamentals</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>AI Automation</h3>
+          <ul>
+            <li>Agentic workflows (n8n, LangChain)</li>
+            <li>Prompt design, evaluation</li>
+            <li>RPA + API integrations</li>
+            <li>Product thinking & stakeholder comms</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>AI Engineer / Data Scientist — LEAD</h3>
+          <p class="muted">2018 — Present • Malaysia/Singapore</p>
+          <ul>
+            <li>Delivered 50+ analytics & ML workshops; coached teams on deploying practical ML.</li>
+            <li>Built automation pipelines (agents, n8n) for finance, HR, and marketing ops.</li>
+            <li>Partnered with stakeholders to translate business goals into data solutions.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Consultant — Data & AI (Freelance)</h3>
+          <p class="muted">2016 — 2018</p>
+          <ul>
+            <li>Prototyped data products, dashboards, and PoCs for SMEs.</li>
+            <li>Set up data pipelines and experimentation frameworks.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education">
+      <h2>Education & Certifications</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>PhD / MSc / BSc (placeholder)</h3>
+          <p class="muted">Your University • Your Year</p>
+          <ul>
+            <li>Focus: Data Science / AI / Information Systems</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Certifications</h3>
+          <ul>
+            <li>Google Data Analytics (or relevant)</li>
+            <li>AWS/GCP ML Fundamentals</li>
+            <li>Other: add yours here</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications / Talks -->
+    <section id="publications">
+      <h2>Publications & Talks</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>AI Market Update (Monthly)</h3>
+          <p class="muted">Host & speaker on applied AI, agentic automation, and ML trends.</p>
+        </div>
+        <div class="card">
+          <h3>Generative AI Workshops</h3>
+          <p class="muted">Hands‑on sessions for business teams — from zero to first deployment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <p>Like what you see? I’m open to Data Scientist / ML Engineer roles, contract or full‑time. Best way to reach me:</p>
+        <p><strong>Email:</strong> <a href="mailto:laucherhan@gmail.com">laucherhan@gmail.com</a></p>
+        <p class="muted">Optionally add your LinkedIn / GitHub URLs in the header and JSON‑LD above.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="y"></span> Lau Cher Han. Built with HTML • CSS • JS. <span class="muted">Single‑file, GitHub Pages ready.</span></div>
+  </footer>
+
+  <script>
+    // Dynamic year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Simple tag filter for projects
+    const grid = document.getElementById('projectGrid');
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    filterButtons.forEach(btn => btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.project').forEach(card => {
+        const tags = card.getAttribute('data-tags').split(' ');
+        card.style.display = (f === 'all' || tags.includes(f)) ? '' : 'none';
+      });
+      filterButtons.forEach(b => b.classList.remove('chip')); // visual state
+      btn.classList.add('chip');
+    }));
+
+    // Fake resume generation: Print to PDF
+    document.getElementById('downloadResume').addEventListener('click', (e)=>{
+      e.preventDefault();
+      window.print(); // Users can "Save as PDF"; print CSS hides nav etc.
+    });
+  </script>
+</body>
+</html>
